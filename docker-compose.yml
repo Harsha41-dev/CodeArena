@@ -1,3 +1,18 @@
+# Local demo only. Keep the mock executor and sample credentials off public hosts.
+x-api: &api
+  build:
+    context: .
+    dockerfile: docker/api.Dockerfile
+  environment:
+    NODE_ENV: development
+    DATABASE_URL: postgresql://codearena:codearena@postgres:5432/codearena?schema=public
+    REDIS_URL: redis://redis:6379
+    JWT_ACCESS_SECRET: local-access-secret
+    JWT_REFRESH_SECRET: local-refresh-secret
+    CORS_ORIGIN: http://localhost:5173
+    EXECUTOR_MODE: mock
+    ALLOW_MOCK_EXECUTOR: "true"
+
 services:
   postgres:
     image: postgres:16-alpine
@@ -6,56 +21,51 @@ services:
       POSTGRES_PASSWORD: codearena
       POSTGRES_DB: codearena
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "codearena"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
 
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
+
+  migrate:
+    <<: *api
+    command: npm run db:migrate:deploy
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   api:
-    build:
-      context: .
-      dockerfile: docker/api.Dockerfile
-    environment:
-      DATABASE_URL: postgresql://codearena:codearena@postgres:5432/codearena?schema=public
-      REDIS_URL: redis://redis:6379
-      JWT_ACCESS_SECRET: local-access-secret
-      JWT_REFRESH_SECRET: local-refresh-secret
-      CORS_ORIGIN: http://localhost:5173
-      EXECUTOR_MODE: mock
-      PORT: 4000
+    <<: *api
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
     depends_on:
-      - postgres
-      - redis
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
 
   worker:
-    build:
-      context: .
-      dockerfile: docker/api.Dockerfile
-    command: npm run worker -w apps/api
-    environment:
-      DATABASE_URL: postgresql://codearena:codearena@postgres:5432/codearena?schema=public
-      REDIS_URL: redis://redis:6379
-      JWT_ACCESS_SECRET: local-access-secret
-      JWT_REFRESH_SECRET: local-refresh-secret
-      EXECUTOR_MODE: mock
+    <<: *api
+    command: node apps/api/dist/src/workers/runner.js
     depends_on:
       - api
-      - redis
 
   web:
     build:
       context: .
       dockerfile: docker/web.Dockerfile
-    environment:
-      VITE_API_URL: http://localhost:4000/api/v1
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:4000/api/v1}
     ports:
-      - "5173:5173"
+      - "127.0.0.1:5173:5173"
     depends_on:
       - api
 

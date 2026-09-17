@@ -53,12 +53,19 @@ if (env.EXECUTOR_MODE === "mock") {
 }
 
 if (env.NODE_ENV === "production") {
-  const weakAccess = env.JWT_ACCESS_SECRET === "dev-access-secret-change-me";
-  const weakRefresh = env.JWT_REFRESH_SECRET === "dev-refresh-secret-change-me";
-  if (weakAccess || weakRefresh) {
-    throw new Error("Production JWT secrets must be configured");
+  const secrets = [env.JWT_ACCESS_SECRET, env.JWT_REFRESH_SECRET];
+  if (
+    secrets.some((secret) => secret.trim().length < 32 || secret.endsWith("change-me")) ||
+    secrets[0] === secrets[1]
+  ) {
+    throw new Error("Use two distinct production JWT secrets of at least 32 characters");
   }
-
+  if (!env.DATABASE_URL?.trim() || !env.REDIS_URL?.trim()) {
+    throw new Error("Production requires DATABASE_URL and REDIS_URL for persistent data and shared jobs");
+  }
+  if (env.EXECUTOR_MODE === "judge0" && !env.JUDGE0_BASE_URL?.trim()) {
+    throw new Error("Judge0 requires JUDGE0_BASE_URL in production");
+  }
   if (env.EXECUTOR_MODE === "mock" && !env.ALLOW_MOCK_EXECUTOR_IN_PRODUCTION) {
     throw new Error("EXECUTOR_MODE=mock is not allowed in production unless ALLOW_MOCK_EXECUTOR_IN_PRODUCTION=true");
   }

@@ -45,9 +45,18 @@ export const createLanguageSchema = z.object({
   })
 });
 
+// Strip creation defaults so a partial update preserves omitted fields.
+const languageFields = createLanguageSchema.shape.body.shape;
 export const updateLanguageSchema = z.object({
   params: z.object({ id: z.string().min(1) }),
-  body: createLanguageSchema.shape.body.partial()
+  body: createLanguageSchema.shape.body
+    .extend({
+      category: languageFields.category.removeDefault(),
+      isCompiled: languageFields.isCompiled.removeDefault(),
+      isActive: languageFields.isActive.removeDefault(),
+      sortOrder: languageFields.sortOrder.removeDefault()
+    })
+    .partial()
 });
 
 const executionProfileInputSchema = z.object({
@@ -56,8 +65,8 @@ const executionProfileInputSchema = z.object({
   dockerImage: z.string().nullable().optional(),
   compileCommand: z.string().nullable().optional(),
   runCommand: z.string().nullable().optional(),
-  environment: z.record(z.unknown()).nullable().optional(),
-  limits: z.record(z.unknown()).nullable().optional(),
+  environment: z.record(z.string(), z.unknown()).nullable().optional(),
+  limits: z.record(z.string(), z.unknown()).nullable().optional(),
   isActive: z.boolean().optional()
 });
 
@@ -81,9 +90,18 @@ export const createLanguageVersionSchema = z.object({
   })
 });
 
+// Strip creation defaults so a partial update preserves omitted fields.
+const languageVersionFields = createLanguageVersionSchema.shape.body.shape;
 export const updateLanguageVersionSchema = z.object({
   params: z.object({ id: z.string().min(1) }),
-  body: createLanguageVersionSchema.shape.body.partial()
+  body: createLanguageVersionSchema.shape.body
+    .extend({
+      timeLimitMultiplier: languageVersionFields.timeLimitMultiplier.removeDefault(),
+      memoryLimitMultiplier: languageVersionFields.memoryLimitMultiplier.removeDefault(),
+      isDefault: languageVersionFields.isDefault.removeDefault(),
+      isActive: languageVersionFields.isActive.removeDefault()
+    })
+    .partial()
 });
 
 export const problemLanguagePatchSchema = z.object({

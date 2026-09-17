@@ -1,7 +1,6 @@
 # Deployment Notes
 
-I have not fully deployed CodeArena as a production app yet. This file is a deployment checklist and
-notes for how I would deploy it.
+Build with Node 24 and `npm ci`.
 
 ## Possible Hosting Setup
 
@@ -54,10 +53,10 @@ VITE_API_URL=https://your-api-origin.example/api/v1
 4. Generate Prisma client with `npm run db:generate`.
 5. Build API with `npm run build -w apps/api`.
 6. Run migrations with `npm run db:migrate:deploy`.
-7. Seed only if it is a demo or staging environment.
+7. Keep demo credentials out of production. Use the seed command only for local or staging data with NODE_ENV=development.
 8. Sync Judge0 languages if using Judge0.
-9. Start API with `npm run start -w apps/api`.
-10. Start worker separately with `npm run worker -w apps/api`.
+9. Start the compiled API from the root with `npm start`.
+10. Start the compiled worker separately with `npm run worker`. Use `npm run worker:dev -w apps/api` for development.
 11. Build and deploy frontend with correct `VITE_API_URL`.
 12. Set `CORS_ORIGIN` to the deployed web URL.
 13. Check `/health`, `/api-docs`, login, problem list, run, submit, and final verdict update.
@@ -65,20 +64,16 @@ VITE_API_URL=https://your-api-origin.example/api/v1
 
 ## Docker Compose
 
-For local container demo:
+Compose binds to loopback and enables the mock executor for local demos. It waits for PostgreSQL and applies migrations before the API starts. Seed only the demo database.
 
 ```bash
-docker compose up --build
+docker compose up --build -d
+docker compose exec api npm run db:seed
 ```
 
-Then run migrations and seed:
+For production, deploy the API image twice with shared PostgreSQL and Redis settings. Use the default command for the API and override the worker command with `node apps/api/dist/src/workers/runner.js`. Run `npm run db:migrate:deploy` once before startup. Generate two distinct JWT secrets of at least 32 characters each.
 
-```bash
-npm run db:migrate
-npm run db:seed
-```
-
-Docker compose starts local services, but migrations are still manual right now.
+Pass `--build-arg VITE_API_URL=https://your-api-origin.example/api/v1` when building `docker/web.Dockerfile`. The web image serves the compiled app on port 5173 and supports direct navigation to nested routes.
 
 ## Judge0 Notes
 

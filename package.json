@@ -31,7 +31,9 @@
     "prisma:migrate:deploy": "npm run prisma:migrate:deploy -w apps/api",
     "seed": "npm run seed -w apps/api",
     "leaderboard:snapshot": "npm run leaderboard:snapshot -w apps/api",
-    "languages:sync:judge0": "npm run languages:sync:judge0 -w apps/api"
+    "languages:sync:judge0": "npm run languages:sync:judge0 -w apps/api",
+    "start": "npm run start -w apps/api",
+    "worker": "npm run worker -w apps/api"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -46,7 +48,12 @@
     "typescript-eslint": "^8.64.0"
   },
   "overrides": {
-    "dompurify": "3.4.11"
+    "dompurify": "3.5.1",
+    "deepmerge-ts": "8.0.2",
+    "effect": "3.22.6",
+    "bullmq": {
+      "semver": "7.8.6"
+    }
   },
   "engines": {
     "node": ">=20.0.0"

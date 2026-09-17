@@ -82,9 +82,19 @@ export const createProblemSchema = z.object({
   })
 });
 
+// Strip creation defaults so a partial update preserves omitted fields.
+const problemFields = createProblemSchema.shape.body.shape;
 export const updateProblemSchema = z.object({
   params: z.object({ id: z.string().min(1) }),
-  body: createProblemSchema.shape.body.partial()
+  body: createProblemSchema.shape.body
+    .extend({
+      tags: problemFields.tags.removeDefault(),
+      visibility: problemFields.visibility.removeDefault(),
+      checkerMode: problemFields.checkerMode.removeDefault(),
+      timeLimitMs: problemFields.timeLimitMs.removeDefault(),
+      memoryLimitMb: problemFields.memoryLimitMb.removeDefault()
+    })
+    .partial()
 });
 
 export const problemIdParamSchema = z.object({

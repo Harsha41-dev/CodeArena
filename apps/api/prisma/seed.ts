@@ -4,6 +4,10 @@ import { Prisma, PrismaClient, SubmissionStatus } from "@prisma/client";
 import { languageCatalog } from "../src/constants/languageCatalog";
 import { problemFixtures } from "../src/constants/problemFixtures";
 
+if (process.env.NODE_ENV === "production") {
+  throw new Error("Demo seed contains public credentials and cannot run in production");
+}
+
 const prisma = new PrismaClient();
 
 const dayMs = 24 * 60 * 60 * 1000;
