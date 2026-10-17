@@ -16,11 +16,11 @@ The catalog is filterable by difficulty, tag, and unsolved. Each row shows accep
 
 The workspace is the screen I spend the most time on. Statement, examples, and constraints on the left. Editor, language, sample I/O, Run, and Submit on the right. Panels resize so I can give the statement or the editor more room.
 
-<img src="docs/screenshots/workspace.png" alt="Problem workspace with statement, editor, and sample tests" width="100%" />
+<img src="docs/screenshots/workspace.png" alt="Two Sum problem statement and Python hash map solution in the editor" width="100%" />
 
 Run checks the visible samples. Submit goes through the queue: `PENDING` → `RUNNING` → a final verdict. User code is never executed inside the Express request.
 
-<img src="docs/screenshots/accepted.png" alt="Accepted verdict after submitting Two Sum" width="100%" />
+<img src="docs/screenshots/accepted.png" alt="Python solution to Two Sum passing all five cases in the local Docker judge" width="100%" />
 
 Every attempt is kept. I can filter history, open a previous run, and compare it with the one before.
 
@@ -51,17 +51,17 @@ That split is the whole product. The editor, contests, and editorials sit around
 
 Contests have a live window. Submissions are accepted only while the round is open. Past rounds stay available for upsolve. Registration is persisted, and the problemset is the same workspace I use for practice.
 
-<img src="docs/screenshots/contests.png" alt="Contest list with live, upcoming, and past rounds" width="100%" />
+<img src="docs/screenshots/contests.png" alt="Contest list showing the live CodeArena Starter Contest" width="100%" />
 
 <img src="docs/screenshots/contest.png" alt="Live contest problemset with register state" width="100%" />
 
 The global board is a snapshot of rating, title, and solved count. My row is highlighted so I can see where I sit without hunting.
 
-<img src="docs/screenshots/leaderboard.png" alt="Global leaderboard with rating titles" width="100%" />
+<img src="docs/screenshots/leaderboard.png" alt="Global leaderboard with solved counts, ratings and countries" width="100%" />
 
 The profile is the long view: rating history, easy/medium/hard split, a heatmap, and the recent verdicts.
 
-<img src="docs/screenshots/profile.png" alt="Profile with rating chart, solved split, and heatmap" width="100%" />
+<img src="docs/screenshots/profile.png" alt="Demo user profile with solved count, acceptance rate and submission calendar" width="100%" />
 
 ## Tech stack
 
