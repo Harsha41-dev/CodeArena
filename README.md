@@ -6,7 +6,7 @@ I built CodeArena because I wanted to understand how an online judge actually wo
 
 It is inspired by platforms like LeetCode and Codeforces. I did not try to clone them. I wanted the pieces to be real: a catalog, a workspace, a queue, a judge that runs submitted programs in isolation, contests with a live window, and a rating board.
 
-<img src="docs/screenshots/home.png" alt="CodeArena home with the daily challenge, live contest, popular problems and leaderboard" width="100%" />
+<img src="docs/screenshots/home-8fd1d1cb.png" alt="CodeArena home with the daily challenge, live contest, popular problems and leaderboard" width="100%" />
 
 The daily challenge and the live contest appear side by side on desktop. The signed-in screenshots below use an isolated demo account with the deployed frontend.
 
@@ -14,19 +14,19 @@ The daily challenge and the live contest appear side by side on desktop. The sig
 
 The catalog is filterable by difficulty, tag, and unsolved. Each row shows acceptance, frequency, and whether I have already got AC on it.
 
-<img src="docs/screenshots/problems.png" alt="Problem catalog with difficulty filters and solved status" width="100%" />
+<img src="docs/screenshots/problems-c2ef4239.png" alt="Problem catalog with difficulty filters and solved status" width="100%" />
 
 The workspace is the screen I spend the most time on. Statement, examples, and constraints on the left. Editor, language, sample I/O, Run, and Submit on the right. Panels resize so I can give the statement or the editor more room.
 
-<img src="docs/screenshots/workspace.png" alt="Two Sum problem statement and Python hash map solution in the editor" width="100%" />
+<img src="docs/screenshots/workspace-4ea3636d.png" alt="Two Sum problem statement and Python hash map solution in the editor" width="100%" />
 
 Run checks the visible samples. Submit also checks hidden cases. The Python solution below passed all three Two Sum cases in Vercel Sandbox.
 
-<img src="docs/screenshots/accepted.png" alt="Accepted Python solution to Two Sum with all three test cases passed in Vercel Sandbox" width="100%" />
+<img src="docs/screenshots/accepted-67aadf53.png" alt="Accepted Python solution to Two Sum with all three test cases passed in Vercel Sandbox" width="100%" />
 
 Every attempt is kept. I can filter history, open a previous run, and compare it with the one before.
 
-<img src="docs/screenshots/submissions.png" alt="Demo submission history showing the accepted Python solution and its runtime" width="100%" />
+<img src="docs/screenshots/submissions-83708e68.png" alt="Demo submission history showing the accepted Python solution and its runtime" width="100%" />
 
 Editorials stay locked until I have attempted the problem. After the first submit, the write-up, discussions, and my private notes are all in the same workspace tabs.
 
@@ -53,17 +53,17 @@ That split is the whole product. The editor, contests, and editorials sit around
 
 Contests have a live window. Submissions are accepted only while the round is open. Past rounds stay available for upsolve. Registration is persisted, and the problemset is the same workspace I use for practice.
 
-<img src="docs/screenshots/contests.png" alt="Contest list showing the live CodeArena Starter Contest" width="100%" />
+<img src="docs/screenshots/contests-582c6ffc.png" alt="Contest list showing the live CodeArena Starter Contest" width="100%" />
 
-<img src="docs/screenshots/contest.png" alt="Starter Contest registration, duration and three problems worth 100 points each" width="100%" />
+<img src="docs/screenshots/contest-ff05ab9b.png" alt="Starter Contest registration, duration and three problems worth 100 points each" width="100%" />
 
 The global board is a snapshot of rating, title, and solved count. My row is highlighted so I can see where I sit without hunting.
 
-<img src="docs/screenshots/leaderboard.png" alt="Global leaderboard with ranks, solved counts, accepted submissions and countries" width="100%" />
+<img src="docs/screenshots/leaderboard-215f861a.png" alt="Global leaderboard with ranks, solved counts, accepted submissions and countries" width="100%" />
 
 The profile is the long view: rating history, easy/medium/hard split, a heatmap, and the recent verdicts.
 
-<img src="docs/screenshots/profile.png" alt="Demo user profile with solved count, acceptance rate and submission calendar" width="100%" />
+<img src="docs/screenshots/profile-1d39b1ef.png" alt="Demo user profile with solved count, acceptance rate and submission calendar" width="100%" />
 
 ## Tech stack
 
