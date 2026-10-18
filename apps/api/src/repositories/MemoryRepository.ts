@@ -224,6 +224,25 @@ export class MemoryRepository implements AppRepository {
     return null;
   }
 
+  private readonly googleUsers = new Map<string, string>();
+
+  async findGoogleUser(subject: string): Promise<User | null> {
+    const id = this.googleUsers.get(subject);
+    return id ? this.findUserById(id) : null;
+  }
+
+  async createGoogleUser(subject: string, input: CreateUserInput): Promise<User> {
+    const user = await this.createUser(input);
+    await this.linkGoogleUser(subject, user.id);
+    return user;
+  }
+
+  async linkGoogleUser(subject: string, userId: string): Promise<void> {
+    if (this.googleUsers.has(subject) || Array.from(this.googleUsers.values()).includes(userId))
+      throw new Error("Already linked");
+    this.googleUsers.set(subject, userId);
+  }
+
   async findUserByEmail(email: string): Promise<User | null> {
     const normalized = email.toLowerCase();
     for (let i = 0; i < this.users.length; i++) {

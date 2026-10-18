@@ -33,3 +33,7 @@ export const logoutSchema = z.object({
     refreshToken: z.string().min(10).optional()
   })
 });
+
+export const googleSchema = z.object({
+  body: z.object({ credential: z.string().min(10).max(8192), password: z.string().min(1).max(128).optional() })
+});

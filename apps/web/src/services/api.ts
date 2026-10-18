@@ -196,7 +196,7 @@ api.interceptors.response.use(
     const isLogin = url.includes("/auth/login");
     const isRegister = url.includes("/auth/register");
     const isRefresh = url.includes("/auth/refresh");
-    const isAuthRoute = isLogin || isRegister || isRefresh;
+    const isAuthRoute = isLogin || isRegister || isRefresh || url.includes("/auth/google");
 
     const refreshToken = useAuthStore.getState().refreshToken;
 
@@ -275,6 +275,8 @@ export function getApiErrorMessage(error: unknown): string {
 }
 
 export const authApi = {
+  google: (credential: string, password?: string) =>
+    api.post<ApiResponse<AuthResult>>("/auth/google", { credential, password }).then((response) => response.data.data),
   login: (email: string, password: string) => unwrap<AuthResult>(api.post("/auth/login", { email, password })),
   register: (payload: { email: string; username: string; displayName: string; password: string }) =>
     unwrap<AuthResult>(api.post("/auth/register", payload)),

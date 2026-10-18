@@ -178,6 +178,19 @@ export class PrismaRepository implements AppRepository {
     return user as User | null;
   }
 
+  async findGoogleUser(subject: string): Promise<User | null> {
+    const identity = await this.prisma.googleIdentity.findUnique({ where: { subject }, include: { user: true } });
+    return (identity?.user as User | undefined) ?? null;
+  }
+
+  async createGoogleUser(subject: string, input: CreateUserInput): Promise<User> {
+    return (await this.prisma.user.create({ data: { ...input, googleIdentity: { create: { subject } } } })) as User;
+  }
+
+  async linkGoogleUser(subject: string, userId: string): Promise<void> {
+    await this.prisma.googleIdentity.create({ data: { subject, userId } });
+  }
+
   async findUserByEmail(email: string): Promise<User | null> {
     const normalized = email.toLowerCase();
     const user = await this.prisma.user.findUnique({ where: { email: normalized } });

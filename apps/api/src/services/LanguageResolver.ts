@@ -137,7 +137,8 @@ export class LanguageResolver {
 
     let requestedVersion = input.version;
     if (!requestedVersion && legacy) {
-      requestedVersion = legacy.version;
+      // The sandbox ships Node 24. Resolve legacy JavaScript to its installed default.
+      requestedVersion = env.EXECUTOR_MODE === "sandbox" && legacy.key === "javascript" ? undefined : legacy.version;
     }
 
     let option: ProblemLanguageOption | undefined = undefined;
@@ -228,6 +229,7 @@ export function currentExecutorType(): ExecutorType {
   if (env.EXECUTOR_MODE === "docker") {
     return "DOCKER";
   }
+  if (env.EXECUTOR_MODE === "sandbox") return "SANDBOX";
   if (env.EXECUTOR_MODE === "judge0") {
     return "JUDGE0";
   }

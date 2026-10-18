@@ -221,7 +221,9 @@ export const swaggerDocument = {
       get: {
         tags: ["Problems"],
         summary: "Get one study plan with ordered problems",
-        parameters: [{ name: "slug", in: "path", required: true, schema: { type: "string", example: "beginner-roadmap" } }],
+        parameters: [
+          { name: "slug", in: "path", required: true, schema: { type: "string", example: "beginner-roadmap" } }
+        ],
         responses: { 200: { description: "Study plan detail" }, ...standardErrors }
       }
     },
@@ -1191,7 +1193,7 @@ export const swaggerDocument = {
           "OTHER"
         ]
       },
-      ExecutorType: { type: "string", enum: ["MOCK", "DOCKER", "JUDGE0"] },
+      ExecutorType: { type: "string", enum: ["MOCK", "DOCKER", "JUDGE0", "SANDBOX"] },
       LanguageSelection: {
         type: "object",
         description:

@@ -17,6 +17,7 @@
     "format:check": "prettier --check \"apps/**/*.{ts,tsx,js,json,css,md}\" \"docs/**/*.md\"",
     "typecheck": "npm run typecheck -w apps/api && npm run typecheck -w apps/web",
     "test": "npm run test -w apps/api && npm run test -w apps/web",
+    "build:vercel": "npm run db:generate && npm run build && node scripts/deploy-db.cjs",
     "build": "npm run build -w apps/api && npm run build -w apps/web",
     "postinstall": "npm run prisma:generate -w apps/api",
     "judge0:health": "npm run judge0:health -w apps/api",
@@ -48,6 +49,7 @@
     "typescript-eslint": "^8.64.0"
   },
   "overrides": {
+    "@vercel/oidc@4.0.0": "4.0.9",
     "dompurify": "3.5.1",
     "deepmerge-ts": "8.0.2",
     "effect": "3.22.6",
@@ -56,6 +58,6 @@
     }
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": "24.x"
   }
 }

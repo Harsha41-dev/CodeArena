@@ -13,7 +13,7 @@ const categorySchema = z.enum([
   "OTHER"
 ]);
 
-const executorTypeSchema = z.enum(["MOCK", "DOCKER", "JUDGE0"]);
+const executorTypeSchema = z.enum(["MOCK", "DOCKER", "JUDGE0", "SANDBOX"]);
 
 export const languageKeySchema = z.object({
   params: z.object({ key: z.string().min(1) })

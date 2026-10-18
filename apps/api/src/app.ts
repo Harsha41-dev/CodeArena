@@ -17,6 +17,7 @@ import { createApiRouter } from "./routes";
 // wires middleware + routes; tests can pass fake repos via options
 export function createApp(options: AppContextOptions = {}): express.Express {
   const app = express();
+  if (process.env.VERCEL) app.set("trust proxy", 1);
   const context = createAppContext(options);
 
   // stash context so workers / helpers can grab it from the app instance

@@ -26,14 +26,7 @@ export type ProblemAssetType = "GENERATOR" | "REFERENCE_SOLUTION" | "VALIDATOR" 
 export type CheckerMode = "STANDARD" | "CUSTOM_CHECKER";
 export type GenerationJobStatus = "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | "CANCELLED";
 export type ProblemSort =
-  | "newest"
-  | "oldest"
-  | "title"
-  | "difficulty"
-  | "acceptance"
-  | "submissions"
-  | "solved"
-  | "frequency";
+  "newest" | "oldest" | "title" | "difficulty" | "acceptance" | "submissions" | "solved" | "frequency";
 export type SolutionVisibility = "PUBLIC" | "PRIVATE" | "UNLISTED";
 export type ReportTargetType = "PROBLEM" | "SUBMISSION" | "DISCUSSION" | "COMMENT" | "SOLUTION" | "USER";
 export type ModerationStatus = "OPEN" | "TRIAGED" | "RESOLVED" | "DISMISSED";
@@ -240,7 +233,7 @@ export interface ExecutorCapabilityEntry {
   canSubmit: boolean;
   reason?: string;
   admin?: {
-    executorType: "MOCK" | "DOCKER" | "JUDGE0";
+    executorType: "MOCK" | "DOCKER" | "JUDGE0" | "SANDBOX";
     executionProfileId?: string | null;
     executionProfileActive?: boolean;
     judge0Id?: number | null;
@@ -255,8 +248,8 @@ export interface ExecutorCapabilityEntry {
 }
 
 export interface ExecutorCapabilityResponse {
-  executorMode: "mock" | "docker" | "judge0";
-  executorType: "MOCK" | "DOCKER" | "JUDGE0";
+  executorMode: "mock" | "docker" | "judge0" | "sandbox";
+  executorType: "MOCK" | "DOCKER" | "JUDGE0" | "SANDBOX";
   executorConfigured: boolean;
   executorConfigurationReason?: string;
   summary: {
@@ -272,8 +265,8 @@ export interface ExecutorCapabilityResponse {
 }
 
 export interface ExecutorHealthResponse {
-  executorMode: "mock" | "docker" | "judge0";
-  executorType: "MOCK" | "DOCKER" | "JUDGE0";
+  executorMode: "mock" | "docker" | "judge0" | "sandbox";
+  executorType: "MOCK" | "DOCKER" | "JUDGE0" | "SANDBOX";
   executorConfigured: boolean;
   executorConfigurationReason?: string;
   isProductionJudge: boolean;
@@ -394,7 +387,14 @@ export interface LearningCollection {
   createdById?: string | null;
   createdAt: string;
   updatedAt: string;
-  items?: Array<{ id: string; collectionId: string; problemId: string; order: number; note?: string | null; problem?: Problem }>;
+  items?: Array<{
+    id: string;
+    collectionId: string;
+    problemId: string;
+    order: number;
+    note?: string | null;
+    problem?: Problem;
+  }>;
   progress?: LearningCollectionProgress | null;
 }
 

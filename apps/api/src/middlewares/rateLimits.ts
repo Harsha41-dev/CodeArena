@@ -21,10 +21,10 @@ export const authRateLimit = rateLimit({
   }
 });
 
-// code run / submit - 20 per minute
+// code run / submit - six per minute on the free sandbox plan, otherwise 20
 export const codeExecutionRateLimit = rateLimit({
   windowMs: 60_000,
-  limit: limitFor(20),
+  limit: limitFor(env.EXECUTOR_MODE === "sandbox" ? 6 : 20),
   standardHeaders: true,
   legacyHeaders: false,
   handler: (_req, _res, next) => {

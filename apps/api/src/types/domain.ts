@@ -20,16 +20,9 @@ export type ProblemAssetType = "GENERATOR" | "REFERENCE_SOLUTION" | "VALIDATOR" 
 export type GenerationJobStatus = "PENDING" | "RUNNING" | "COMPLETED" | "FAILED" | "CANCELLED";
 export type ProblemStatus = "NOT_ATTEMPTED" | "ATTEMPTED" | "SOLVED";
 export type ProblemSort =
-  | "newest"
-  | "oldest"
-  | "title"
-  | "difficulty"
-  | "acceptance"
-  | "submissions"
-  | "solved"
-  | "frequency";
+  "newest" | "oldest" | "title" | "difficulty" | "acceptance" | "submissions" | "solved" | "frequency";
 export type RankMovementDirection = "UP" | "DOWN" | "SAME" | "NEW";
-export type ExecutorType = "MOCK" | "DOCKER" | "JUDGE0";
+export type ExecutorType = "MOCK" | "DOCKER" | "JUDGE0" | "SANDBOX";
 export type SolutionVisibility = "PUBLIC" | "PRIVATE" | "UNLISTED";
 export type ReportTargetType = "PROBLEM" | "SUBMISSION" | "DISCUSSION" | "COMMENT" | "SOLUTION" | "USER";
 export type ModerationStatus = "OPEN" | "TRIAGED" | "RESOLVED" | "DISMISSED";

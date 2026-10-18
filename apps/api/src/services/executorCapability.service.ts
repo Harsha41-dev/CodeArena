@@ -137,7 +137,7 @@ export class ExecutorCapabilityService {
       executorType: capabilities.executorType,
       executorConfigured: capabilities.executorConfigured,
       executorConfigurationReason: capabilities.executorConfigurationReason,
-      isProductionJudge: capabilities.executorType === "JUDGE0",
+      isProductionJudge: capabilities.executorType === "JUDGE0" || capabilities.executorType === "SANDBOX",
       baseUrlConfigured,
       judge0Reachable: judge0Probe ? judge0Probe.judge0Reachable : undefined,
       judge0LanguagesCount: judge0Probe ? judge0Probe.languagesCount : undefined,
@@ -161,7 +161,7 @@ export class ExecutorCapabilityService {
       executorType,
       executorConfigured: configuration.executorConfigured,
       executorConfigurationReason: configuration.executorConfigurationReason,
-      isProductionJudge: executorType === "JUDGE0",
+      isProductionJudge: executorType === "JUDGE0" || executorType === "SANDBOX",
       baseUrlConfigured
     };
 

@@ -47,6 +47,7 @@ enum ExecutorType {
   MOCK
   DOCKER
   JUDGE0
+  SANDBOX
 }
 
 enum LanguageCategory {
@@ -186,7 +187,14 @@ enum MonitoringAlertStatus {
   RESOLVED
 }
 
+model GoogleIdentity {
+  subject String @id
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 model User {
+  googleIdentity           GoogleIdentity?
   id                       String                   @id @default(cuid())
   email                    String                   @unique
   username                 String                   @unique

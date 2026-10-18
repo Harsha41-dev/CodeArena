@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { App } from "./App";
 import "./styles/globals.css";
+import "./styles/arena.css";
 
 // defaults felt fine for a student project; tune later if needed
 const queryClient = new QueryClient({

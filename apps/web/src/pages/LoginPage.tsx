@@ -1,3 +1,4 @@
+import { GoogleSignIn } from "../components/GoogleSignIn";
 import { FormEvent, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { LogIn } from "lucide-react";
@@ -9,9 +10,9 @@ export function LoginPage() {
   const navigate = useNavigate();
   const setAuth = useAuthStore((state) => state.setAuth);
 
-  // prefilled with a seed account so local demos are easier
-  const [email, setEmail] = useState("demo@codearena.dev");
-  const [password, setPassword] = useState("Password123!");
+  // The demo seed is disabled in production.
+  const [email, setEmail] = useState(import.meta.env.DEV ? "demo@codearena.dev" : "");
+  const [password, setPassword] = useState(import.meta.env.DEV ? "Password123!" : "");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -38,10 +39,11 @@ export function LoginPage() {
   return (
     <div className="mx-auto mt-12 max-w-md ca-panel p-8">
       <div className="mb-6 text-center">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Login</h1>
-        <p className="mt-2 text-sm text-slate-500">Use a seeded demo account or your own register</p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Welcome back</h1>
+        <p className="mt-2 text-sm text-slate-500">Sign in to run code and track your progress.</p>
       </div>
 
+      <GoogleSignIn />
       <form onSubmit={onSubmit} className="space-y-4">
         <label className="block text-sm">
           <span className="mb-1.5 block font-medium text-slate-700 dark:text-slate-300">Email</span>

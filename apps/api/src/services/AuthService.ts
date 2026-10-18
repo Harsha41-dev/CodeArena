@@ -1,3 +1,5 @@
+import { OAuth2Client } from "google-auth-library";
+import { randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import { env } from "../config/env";
@@ -55,6 +57,47 @@ export class AuthService {
       user: this.toPublicUser(user),
       tokens
     };
+  }
+
+  async google(credential: string, password?: string): Promise<AuthResult> {
+    const audience = process.env.VITE_GOOGLE_CLIENT_ID?.trim();
+    if (!audience) throw new ApiError(503, "GOOGLE_DISABLED", "Google sign-in is unavailable.");
+    const ticket = await new OAuth2Client().verifyIdToken({ idToken: credential, audience }).catch(() => null);
+    const claims = ticket?.getPayload();
+    if (!claims?.sub || !claims.email || claims.email_verified !== true)
+      throw ApiError.unauthorized("Choose a verified Google account and try again.");
+    const subject = claims.sub;
+    const email = claims.email.toLowerCase();
+    let user = await this.repository.findGoogleUser(subject);
+    if (!user) {
+      const existing = await this.repository.findUserByEmail(email);
+      try {
+        if (existing) {
+          // Matching emails alone do not authorize linking an existing account.
+          if (!password)
+            throw new ApiError(409, "LINK_PASSWORD_REQUIRED", "Enter your CodeArena password to link this account.");
+          if (existing.status !== "ACTIVE" || !(await bcrypt.compare(password, existing.passwordHash)))
+            throw ApiError.unauthorized("Could not verify this account. Check your CodeArena password.");
+          await this.repository.linkGoogleUser(subject, existing.id);
+          user = existing;
+        } else {
+          const suffix = randomUUID().replaceAll("-", "").slice(0, 12);
+          user = await this.repository.createGoogleUser(subject, {
+            email,
+            username: "coder_" + suffix,
+            displayName: claims.name?.trim().slice(0, 80) || "Coder " + suffix,
+            passwordHash: await bcrypt.hash(randomUUID(), env.BCRYPT_SALT_ROUNDS),
+            role: "USER"
+          });
+        }
+      } catch (error) {
+        if ((error as { code?: string }).code === "P2002")
+          throw ApiError.conflict("Account already linked. Try signing in again.");
+        throw error;
+      }
+    }
+    if (user.status !== "ACTIVE") throw ApiError.forbidden("User account is not active");
+    return { user: this.toPublicUser(user), tokens: await this.issueTokens(user) };
   }
 
   async login(input: { email: string; password: string }): Promise<AuthResult> {
@@ -152,7 +195,9 @@ export class AuthService {
       subject: user.id,
       expiresIn: env.JWT_ACCESS_EXPIRES_IN as SignOptions["expiresIn"]
     };
+    // Same-second logins otherwise generate identical refresh hashes and violate the unique constraint.
     const refreshOptions: SignOptions = {
+      jwtid: randomUUID(),
       subject: user.id,
       expiresIn: env.JWT_REFRESH_EXPIRES_IN as SignOptions["expiresIn"]
     };

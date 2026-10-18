@@ -22,6 +22,11 @@ export class AuthController {
     sendSuccess(res, "Registered successfully", result, undefined, 201);
   };
 
+  google = async (req: Request, res: Response): Promise<void> => {
+    const result = await this.authService.google(req.body.credential, req.body.password);
+    sendSuccess(res, "Signed in with Google", result);
+  };
+
   login = async (req: Request, res: Response): Promise<void> => {
     const email = req.body.email as string;
     const password = req.body.password as string;

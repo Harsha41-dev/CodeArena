@@ -1,0 +1,14 @@
+.env*
+**/.env*
+.git
+.tools
+**/node_modules
+node_modules
+**/dist
+**/backups
+**/*.log
+**/*.tsbuildinfo
+docs
+examples
+docker
+.github

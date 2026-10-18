@@ -4,8 +4,12 @@ import pino from "pino";
 export const loggerRedactPaths = [
   "req.headers.authorization",
   "req.headers.cookie",
+  "req.headers['x-vercel-oidc-token']",
+  "req.headers['x-vercel-proxy-signature']",
   "req.headers['x-api-key']",
   "req.headers['x-rapidapi-key']",
+  "req.body.credential",
+  "body.credential",
   "req.body.password",
   "req.body.refreshToken",
   "req.body.code",

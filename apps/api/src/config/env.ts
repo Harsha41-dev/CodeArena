@@ -11,6 +11,7 @@ const envBoolean = z.preprocess((value) => {
 
 const envSchema = z.object({
   DATABASE_URL: z.string().optional(),
+  SANDBOX_SNAPSHOT_ID: z.string().optional(),
   REDIS_URL: z.string().optional(),
   JWT_ACCESS_SECRET: z.string().default("dev-access-secret-change-me"),
   JWT_REFRESH_SECRET: z.string().default("dev-refresh-secret-change-me"),
@@ -20,7 +21,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   CORS_ORIGIN: z.string().default("http://localhost:5173"),
-  EXECUTOR_MODE: z.enum(["mock", "docker", "judge0"]).default("mock"),
+  EXECUTOR_MODE: z.enum(["mock", "docker", "judge0", "sandbox"]).default("mock"),
   ALLOW_MOCK_EXECUTOR: envBoolean.default(false),
   ALLOW_MOCK_EXECUTOR_IN_PRODUCTION: envBoolean.default(false),
   JUDGE0_BASE_URL: z.string().optional(),
@@ -60,9 +61,12 @@ if (env.NODE_ENV === "production") {
   ) {
     throw new Error("Use two distinct production JWT secrets of at least 32 characters");
   }
-  if (!env.DATABASE_URL?.trim() || !env.REDIS_URL?.trim()) {
+  if (!env.DATABASE_URL?.trim() || (env.EXECUTOR_MODE !== "sandbox" && !env.REDIS_URL?.trim())) {
     throw new Error("Production requires DATABASE_URL and REDIS_URL for persistent data and shared jobs");
   }
+  // Serverless judging awaits the inline worker before returning the response.
+  if (env.EXECUTOR_MODE === "sandbox" && !env.SANDBOX_SNAPSHOT_ID?.trim())
+    throw new Error("Missing SANDBOX_SNAPSHOT_ID");
   if (env.EXECUTOR_MODE === "judge0" && !env.JUDGE0_BASE_URL?.trim()) {
     throw new Error("Judge0 requires JUDGE0_BASE_URL in production");
   }

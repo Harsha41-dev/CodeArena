@@ -12,3 +12,4 @@ coverage/
 !.env.example
 *.log
 judge0-response.json
+.vercel

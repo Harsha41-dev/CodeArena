@@ -569,6 +569,9 @@ export interface AppRepository {
   // --- users / auth tokens ---
   createUser(input: CreateUserInput): Promise<User>;
   findUserById(id: string): Promise<User | null>;
+  findGoogleUser(subject: string): Promise<User | null>;
+  createGoogleUser(subject: string, input: CreateUserInput): Promise<User>;
+  linkGoogleUser(subject: string, userId: string): Promise<void>;
   findUserByEmail(email: string): Promise<User | null>;
   findUserByUsername(username: string): Promise<User | null>;
   updateUser(id: string, input: UpdateUserInput): Promise<User>;
