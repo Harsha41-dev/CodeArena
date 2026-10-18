@@ -1,7 +1,5 @@
 # CodeArena
 
-[Open CodeArena](https://codearena-pi-kohl.vercel.app)
-
 I built CodeArena because I wanted to understand how an online judge actually works — not just a problem list and an editor, but the path a submission takes from the workspace to a verdict.
 
 It is inspired by platforms like LeetCode and Codeforces. I did not try to clone them. I wanted the pieces to be real: a catalog, a workspace, a queue, a judge that runs submitted programs in isolation, contests with a live window, and a rating board.
