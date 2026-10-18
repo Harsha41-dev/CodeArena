@@ -1,12 +1,14 @@
 # CodeArena
 
+[Open CodeArena](https://codearena-pi-kohl.vercel.app)
+
 I built CodeArena because I wanted to understand how an online judge actually works — not just a problem list and an editor, but the path a submission takes from the workspace to a verdict.
 
-It is inspired by platforms like LeetCode and Codeforces. I did not try to clone them. I wanted the pieces to be real: a catalog, a workspace, a queue, a worker that never runs inside the API process, contests with a live window, and a rating board.
+It is inspired by platforms like LeetCode and Codeforces. I did not try to clone them. I wanted the pieces to be real: a catalog, a workspace, a queue, a judge that runs submitted programs in isolation, contests with a live window, and a rating board.
 
-<img src="docs/screenshots/home.png" alt="CodeArena home with daily challenge, live contest, and catalog stats" width="100%" />
+<img src="docs/screenshots/home.png" alt="CodeArena home with the daily challenge, live contest, popular problems and leaderboard" width="100%" />
 
-This is the home screen. When a round is open, the live contest sits on the right. The daily challenge is the problem I would open first.
+The daily challenge and the live contest appear side by side on desktop. The signed-in screenshots below use an isolated demo account with the deployed frontend.
 
 ## Solving a problem
 
@@ -18,13 +20,13 @@ The workspace is the screen I spend the most time on. Statement, examples, and c
 
 <img src="docs/screenshots/workspace.png" alt="Two Sum problem statement and Python hash map solution in the editor" width="100%" />
 
-Run checks the visible samples. Submit goes through the queue: `PENDING` → `RUNNING` → a final verdict. User code is never executed inside the Express request.
+Run checks the visible samples. Submit also checks hidden cases. The Python solution below passed all three Two Sum cases in Vercel Sandbox.
 
-<img src="docs/screenshots/accepted.png" alt="Python solution to Two Sum passing all five cases in the local Docker judge" width="100%" />
+<img src="docs/screenshots/accepted.png" alt="Accepted Python solution to Two Sum with all three test cases passed in Vercel Sandbox" width="100%" />
 
 Every attempt is kept. I can filter history, open a previous run, and compare it with the one before.
 
-<img src="docs/screenshots/submissions.png" alt="Submission history with verdict, language, and runtime" width="100%" />
+<img src="docs/screenshots/submissions.png" alt="Demo submission history showing the accepted Python solution and its runtime" width="100%" />
 
 Editorials stay locked until I have attempted the problem. After the first submit, the write-up, discussions, and my private notes are all in the same workspace tabs.
 
@@ -53,11 +55,11 @@ Contests have a live window. Submissions are accepted only while the round is op
 
 <img src="docs/screenshots/contests.png" alt="Contest list showing the live CodeArena Starter Contest" width="100%" />
 
-<img src="docs/screenshots/contest.png" alt="Live contest problemset with register state" width="100%" />
+<img src="docs/screenshots/contest.png" alt="Starter Contest registration, duration and three problems worth 100 points each" width="100%" />
 
 The global board is a snapshot of rating, title, and solved count. My row is highlighted so I can see where I sit without hunting.
 
-<img src="docs/screenshots/leaderboard.png" alt="Global leaderboard with solved counts, ratings and countries" width="100%" />
+<img src="docs/screenshots/leaderboard.png" alt="Global leaderboard with ranks, solved counts, accepted submissions and countries" width="100%" />
 
 The profile is the long view: rating history, easy/medium/hard split, a heatmap, and the recent verdicts.
 
