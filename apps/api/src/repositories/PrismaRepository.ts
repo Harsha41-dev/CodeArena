@@ -1,3 +1,4 @@
+import { cacheEnabled, cacheKey, cached } from "../utils/readCache";
 import { Prisma, PrismaClient } from "@prisma/client";
 import { ApiError } from "../errors/ApiError";
 import type {
@@ -368,6 +369,20 @@ export class PrismaRepository implements AppRepository {
       page: filters.page,
       limit: filters.limit
     };
+  }
+
+  async findPublicProblemBySlug(slug: string): Promise<Problem | null> {
+    if (!cacheEnabled) return this.findProblemBySlug(slug);
+    // Check publication on every read, even when the tagged details are cached.
+    const version = await this.prisma.problem.findFirst({
+      where: { slug, visibility: "PUBLIC" },
+      select: { id: true, updatedAt: true }
+    });
+    if (!version) return null;
+    return cached(cacheKey("problem", version), 60, async () => {
+      const problem = await this.findProblemBySlug(slug);
+      return problem?.visibility === "PUBLIC" ? problem : null;
+    });
   }
 
   async findProblemBySlug(slug: string): Promise<Problem | null> {

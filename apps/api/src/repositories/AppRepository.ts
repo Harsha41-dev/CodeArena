@@ -584,6 +584,7 @@ export interface AppRepository {
 
   // --- problems + test cases ---
   listProblems(filters: ProblemFilters): Promise<Page<Problem & { status?: ProblemStatus }>>;
+  findPublicProblemBySlug?(slug: string): Promise<Problem | null>;
   findProblemBySlug(slug: string): Promise<Problem | null>;
   findProblemById(id: string): Promise<Problem | null>;
   createProblem(input: CreateProblemInput): Promise<Problem>;

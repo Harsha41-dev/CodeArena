@@ -246,3 +246,9 @@ Coverage includes auth, problems, submissions, the queue/worker flow, contests, 
 - Deployed Redis mode needs the API and worker on the same `REDIS_URL`
 
 I built this to go past a normal CRUD app and learn the boundaries that make a judge safe: queues, hidden tests, workers, and a frontend that can actually show the verdict arriving.
+
+## Optional Redis read cache
+
+Public problem details expire after 60 seconds. The API checks visibility and the problem version first. Global and per-problem rankings expire after 15 seconds. Judging and rate limiting use separate settings.
+
+Set `CACHE_REDIS_URL` to the Upstash HTTPS REST endpoint and `CACHE_REDIS_TOKEN` to a server-only token with GET and SET access to `codearena:*`. Use separate credentials for each app. If the settings are absent or Redis is unavailable, reads fall back to the database.

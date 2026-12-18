@@ -1,3 +1,4 @@
+import { cacheKey, cached } from "../utils/readCache";
 import { ApiError } from "../errors/ApiError";
 import type { AppRepository } from "../repositories/AppRepository";
 
@@ -6,18 +7,16 @@ export class LeaderboardService {
   constructor(private readonly repository: AppRepository) {}
 
   async global() {
-    const rows = await this.repository.getGlobalLeaderboard();
-    return rows;
+    return cached(cacheKey("global", []), 15, () => this.repository.getGlobalLeaderboard());
   }
 
   async problem(slug: string) {
     const problem = await this.repository.findProblemBySlug(slug);
-    if (!problem) {
+    if (!problem || problem.visibility !== "PUBLIC") {
       throw ApiError.notFound("Problem not found");
     }
 
-    const rows = await this.repository.getProblemLeaderboard(problem.id);
-    return rows;
+    return cached(cacheKey("leaderboard", problem.id), 15, () => this.repository.getProblemLeaderboard(problem.id));
   }
 
   async snapshot() {

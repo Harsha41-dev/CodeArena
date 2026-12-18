@@ -273,7 +273,9 @@ export class ProblemService {
   }
 
   async getBySlug(slug: string, input: { userId?: string } = {}) {
-    const problem = await this.repository.findProblemBySlug(slug);
+    const problem = this.repository.findPublicProblemBySlug
+      ? await this.repository.findPublicProblemBySlug(slug)
+      : await this.repository.findProblemBySlug(slug);
 
     // only public problems are visible to normal users
     if (!problem) {
