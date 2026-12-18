@@ -84,6 +84,10 @@ The profile is the long view: rating history, easy/medium/hard split, a heatmap,
 | `docker` | Local containers on my machine. |
 | `judge0` | Real execution. This is the main path. |
 
+## API rate limits
+
+The API limits general traffic to 120 requests per minute, authentication to 30 per 15 minutes, code execution to 6 requests per minute in sandbox mode (20 otherwise), and test generation to 10 per minute. These limits use the default in-memory store from `express-rate-limit`; on Vercel they apply per function instance and can reset when an instance restarts, so they are not a globally shared abuse limit. The current Vercel setup leaves `REDIS_URL` unset for inline judging and does not use Redis for rate limiting. See [Vercel deployment notes](docs/vercel.md#limits).
+
 ## What I implemented
 
 **Workspace**
@@ -251,4 +255,4 @@ I built this to go past a normal CRUD app and learn the boundaries that make a j
 
 Public problem details expire after 60 seconds. The API checks visibility and the problem version first. Global and per-problem rankings expire after 15 seconds. Judging and rate limiting use separate settings.
 
-Set `CACHE_REDIS_URL` to the Upstash HTTPS REST endpoint and `CACHE_REDIS_TOKEN` to a server-only token with GET and SET access to `codearena:*`. Use separate credentials for each app. If the settings are absent or Redis is unavailable, reads fall back to the database.
+The Vercel read cache uses `CACHE_REDIS_URL` and `CACHE_REDIS_TOKEN`. These Upstash REST credentials are separate from `REDIS_URL`, which enables queue workers and Redis pub/sub on other hosts; `REDIS_URL` stays unset for inline Vercel judging. Set the cache token to a server-only token with GET and SET access to `codearena:*`. Use separate credentials for each app. If the cache settings are absent or Redis is unavailable, reads fall back to the database.
